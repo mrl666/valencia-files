@@ -68,6 +68,10 @@ jobs:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: node translate.js > translated.json
 
+      - name: Inject Visit Counter Token
+        run: |
+          sed -i 's/YOUR_TOKEN_HERE/${{ secrets.VISIT_COUNTER_TOKEN }}/g' index.html
+
       - name: Update index.html
         run: node update.js
 
