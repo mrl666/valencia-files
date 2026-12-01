@@ -964,50 +964,6 @@
     }
   });
 </script>
-
-  <!-- Hidden Visit Counter -->
-<div id="visit-counter" style="display:none;" data-token="YOUR_TOKEN_HEREc"></div>
-
-<script>
-  (function() {
-    const counterDiv = document.getElementById('visit-counter');
-    const token = counterDiv.getAttribute('data-token');
-    
-    // If the token wasn't injected, stop (prevents errors on local previews)
-    if (!token || token === 'YOUR_TOKEN_HERE') return;
-
-    const repo = 'mrl666/valencia-files';
-    const file = 'visits.txt';
-    const apiUrl = `https://api.github.com/repos/${repo}/contents/${file}`;
-    const headers = {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github.v3+json'
-    };
-
-    // 1. Fetch the current count
-    fetch(apiUrl, { headers })
-      .then(res => res.json())
-      .then(data => {
-        // Decode the base64 content
-        const currentCount = parseInt(atob(data.content).trim()) || 0;
-        const newCount = currentCount + 1;
-
-        // 2. Update the file with the new count
-        const updateData = {
-          message: `Visit: ${newCount}`,
-          content: btoa(newCount.toString()),
-          sha: data.sha
-        };
-
-        return fetch(apiUrl, {
-          method: 'PUT',
-          headers: { ...headers, 'Content-Type': 'application/json' },
-          body: JSON.stringify(updateData)
-        });
-      })
-      .catch(err => console.log('Counter error:', err));
-  })();
-</script>
   
 </body>
 </html>
