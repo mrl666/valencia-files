@@ -959,6 +959,17 @@
       backToTopBtn.classList.remove("show");
     }
   });
+
+  </script>
+
+  <script>
+(function () {
+  try {
+    if (sessionStorage.getItem("vf_counted")) return;
+    sessionStorage.setItem("vf_counted", "1");
+  } catch (e) {}
+  fetch("https://vf-counter.winter-art-9422.workers.dev/hit", { method: "POST", mode: "no-cors", keepalive: true }).catch(function () {});
+})();
 </script>
   
 </body>
