@@ -308,6 +308,21 @@ if (adminDeadlines.length > 0) {
   html = replaceById(html, 'admin-deadlines', htmlList);
 }
 
+// --- Inject Daily Game ---
+try {
+  const games = JSON.parse(fs.readFileSync('games.json', 'utf8'));
+  if (Array.isArray(games) && games.length > 0) {
+    // Pick a random question every time the pipeline runs
+    const game = games[Math.floor(Math.random() * games.length)];
+
+    const gameHtml = `<details style="cursor: pointer; margin-bottom: 4px;"><summary style="font-family: Georgia, serif; font-size: 15px; color: var(--ink);">${esc(game.question)}</summary><div style="margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--rule); font-weight: bold; color: var(--accent);">${esc(game.answer)}</div></details>`;
+    
+    html = replaceById(html, 'game-content', gameHtml);
+  }
+} catch (e) {
+  console.error('Game error:', e.message);
+}
+
 // --- Edition stamp ---
 html = html.replace(/<span id="edition">[^<]*<\/span>/,
   `<span id="edition">Updated ${stamp}</span>`);
