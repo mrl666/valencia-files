@@ -323,6 +323,21 @@ try {
   console.error('Game error:', e.message);
 }
 
+// --- Inject Word of the Day ---
+try {
+  const words = JSON.parse(fs.readFileSync('words.json', 'utf8'));
+  if (Array.isArray(words) && words.length > 0) {
+    // Pick a random word every time the pipeline runs
+    const wordItem = words[Math.floor(Math.random() * words.length)];
+
+    const wordHtml = `<div style="font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 4px;">${esc(wordItem.word)}</div><div style="font-family: Georgia, serif; color: #333;">${esc(wordItem.meaning)}</div>`;
+    
+    html = replaceById(html, 'word-content', wordHtml);
+  }
+} catch (e) {
+  console.error('Word of the Day error:', e.message);
+}
+
 // --- Edition stamp ---
 html = html.replace(/<span id="edition">[^<]*<\/span>/,
   `<span id="edition">Updated ${stamp}</span>`);
